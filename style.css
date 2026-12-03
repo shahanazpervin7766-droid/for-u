@@ -1,0 +1,129 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #030305;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  user-select: none;
+}
+
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #0c0910 0%, #030305 78%);
+}
+
+#artCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.next-btn {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 224, 198, 0.28);
+  background: rgba(18, 14, 22, 0.65);
+  backdrop-filter: blur(14px);
+  color: #fff5ec;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55), 0 0 20px rgba(255, 195, 160, 0.1);
+  transition: opacity 0.45s ease, transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.next-btn:hover {
+  background: rgba(255, 224, 198, 0.16);
+  border-color: rgba(255, 224, 198, 0.55);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 26px rgba(255, 190, 165, 0.24);
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.next-btn:active {
+  transform: translateX(-50%) scale(0.97);
+}
+
+.next-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(10px);
+}
+
+.choice-group {
+  position: fixed;
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  z-index: 12;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.choice-group.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(14px);
+}
+
+.choice-btn {
+  padding: 11px 32px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+}
+
+.yes-btn {
+  border: 1px solid rgba(255, 160, 190, 0.55);
+  background: rgba(255, 110, 155, 0.22);
+  color: #fff2f6;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255, 120, 165, 0.22);
+}
+
+.yes-btn:hover {
+  background: rgba(255, 110, 155, 0.38);
+  border-color: rgba(255, 190, 210, 0.85);
+  box-shadow: 0 8px 34px rgba(0, 0, 0, 0.6), 0 0 32px rgba(255, 125, 170, 0.45);
+  transform: translateY(-2px) scale(1.04);
+}
+
+.yes-btn:active {
+  transform: scale(0.97);
+}
+
+.no-btn {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(25, 22, 30, 0.78);
+  color: rgba(255, 240, 235, 0.88);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  z-index: 20;
+  transition: left 0.18s cubic-bezier(0.22, 1, 0.36, 1), top 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease;
+}
